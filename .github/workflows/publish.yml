@@ -1,0 +1,49 @@
+name: Publish signed AAtv APK
+on:
+  push:
+    branches: ['updates/stable']
+    paths: ['AAtv.apk', 'manifest.json', 'manifest.sig']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aatv-public-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: updates/stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify signed payload
+        id: manifest
+        run: |
+          pip install cryptography==50.0.0
+          python - <<'PY'
+          import os,json,base64,hashlib,re
+          from pathlib import Path
+          from cryptography.hazmat.primitives import serialization,hashes
+          from cryptography.hazmat.primitives.asymmetric import padding
+          raw=Path('manifest.json').read_bytes()
+          key=serialization.load_pem_public_key(Path('update-public.pem').read_bytes())
+          key.verify(base64.b64decode(Path('manifest.sig').read_bytes(),validate=True),raw,padding.PKCS1v15(),hashes.SHA256())
+          data=json.loads(raw);apk=Path('AAtv.apk').read_bytes()
+          assert data['package']=='ru.azharkov.tv'
+          assert data['size']==len(apk) and data['sha256']==hashlib.sha256(apk).hexdigest()
+          assert re.fullmatch(r'\d+\.\d+\.\d+',data['versionName']) and type(data['versionCode']) is int
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:out.write('version='+data['versionName']+'\n')
+          PY
+      - name: Publish APK and signatures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_NAME: ${{ steps.manifest.outputs.version }}
+        run: |
+          if gh release view "aatv-v$VERSION_NAME" >/dev/null 2>&1; then
+            echo 'Release already exists; keeping published immutable files'
+          else
+            gh release create "aatv-v$VERSION_NAME" AAtv.apk manifest.json manifest.sig --title "ААтв $VERSION_NAME" --notes 'Подписанная версия ААтв. Установку APK подтверждает системный установщик Android.' --target "$GITHUB_SHA" --latest
+          fi
