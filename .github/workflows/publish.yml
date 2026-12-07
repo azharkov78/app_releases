@@ -1,7 +1,7 @@
 name: Publish signed AAtv APK
 on:
   push:
-    branches: ['updates/stable']
+    branches: ['aatv/stable']
     paths: ['AAtv.apk', 'manifest.json', 'manifest.sig']
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: updates/stable
+          ref: aatv/stable
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -45,5 +45,5 @@ jobs:
           if gh release view "aatv-v$VERSION_NAME" >/dev/null 2>&1; then
             echo 'Release already exists; keeping published immutable files'
           else
-            gh release create "aatv-v$VERSION_NAME" AAtv.apk manifest.json manifest.sig --title "ААтв $VERSION_NAME" --notes 'Подписанная версия ААтв. Установку APK подтверждает системный установщик Android.' --target "$GITHUB_SHA" --latest
+            gh release create "aatv-v$VERSION_NAME" AAtv.apk manifest.json manifest.sig --title "ААтв $VERSION_NAME" --notes 'Подписанная версия ААтв. Установку APK подтверждает системный установщик Android.' --target "$GITHUB_SHA" --latest=false
           fi
