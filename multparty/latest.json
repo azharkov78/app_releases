@@ -1,8 +1,8 @@
 {
   "packageName": "ru.multparty.tv",
-  "versionCode": 5,
-  "versionName": "2.3",
-  "size": 46170201,
-  "sha256": "dea227c0f0cc660fa492c86b0efe0953d4e270bb42739ac58ffebeaef17ee080",
-  "apkUrl": "https://raw.githubusercontent.com/azharkov78/app_releases/multparty/stable/multparty/versions/2.3/multparty-tv.apk"
+  "versionCode": 6,
+  "versionName": "2.4",
+  "size": 56186784,
+  "sha256": "cc0328b4218ef3116bdaf2051fbf5a59c7b0d793e3efccbebfe506242c16c282",
+  "apkUrl": "https://raw.githubusercontent.com/azharkov78/app_releases/multparty/stable/multparty/versions/2.4/multparty-tv.apk"
 }
