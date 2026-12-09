@@ -1,9 +1,9 @@
 {
   "packageName": "ru.multparty.tv",
-  "versionCode": 14,
-  "versionName": "2.12",
-  "size": 91564465,
-  "sha256": "3aa3f3cb833c75656060b46f67a9736fd387734c078f016ebfa1ac2de0c799cc",
-  "apkUrl": "https://raw.githubusercontent.com/azharkov78/app_releases/multparty/stable/multparty/versions/2.12/multparty-tv.apk",
-  "releaseNotes": "Версия 2.12: 22 новых мультфильма в режимах кадров, музыки, цитат и загадок; исправлены подписи цитат (имя героя и фильма вместо slug файла); улучшения TV-интерфейса из предыдущего релиза. Обновление поверх 2.9 с тем же ключом подписи."
+  "versionCode": 16,
+  "versionName": "2.14",
+  "size": 91589334,
+  "sha256": "878f4026bc2d0d57082dae7441aaf454e87edfbf13367b24de7753a6156b468a",
+  "releaseNotes": "Версия 2.14: исправлены стоп-кадры (без постеров/live-action/фото людей), убраны пустые слоты картинок на главной и в режимах, safe-area/overscan для TV.",
+  "apkUrl": "https://raw.githubusercontent.com/azharkov78/app_releases/multparty/stable/multparty/versions/2.14/multparty-tv.apk"
 }
